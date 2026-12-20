@@ -323,6 +323,9 @@ jobs:
           sed -i -e "s|pub const WS_RELAY_PORT: i32 = [0-9][0-9]*;|pub const WS_RELAY_PORT: i32 = $WS_RELAY_PORT;|" ./libs/hbb_common/src/config.rs
 
           sed -i -e "s|OeVuKk5nlHiXp+APNn0Y3pC1Iwpwn44JGqrQCsWqmBw=|$SERVER_KEY|" ./libs/hbb_common/src/config.rs
+          if [[ ! "$API_SERVER" =~ ^https?:// ]]; then
+            API_SERVER=""
+          fi
           sed -i -e "s|https://admin.rustdesk.com|$API_SERVER|" ./src/common.rs
 
           echo "=== Verification ==="

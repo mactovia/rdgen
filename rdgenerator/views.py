@@ -102,8 +102,6 @@ def generate_custom_client(params, full_url):
         serverPort = '21116' #default rustdesk rendezvous port
     if not key:
         key = 'OeVuKk5nlHiXp+APNn0Y3pC1Iwpwn44JGqrQCsWqmBw=' #default rustdesk key
-    if not apiServer:
-        apiServer = server+":21114"
     if not urlLink:
         urlLink = "https://rustdesk.com"
     if not downloadLink:
@@ -293,7 +291,7 @@ def generate_custom_client(params, full_url):
     override['enable-terminal'] = 'Y' if enableTerminal else 'N'
     if direction == 'incoming':
         override['custom-rendezvous-server'] = server
-        override['api-server'] = apiServer
+        override['api-server'] = apiServer if apiServer else ''
 
     # Some keys are only read from HARD_SETTINGS and never from a
     # default-settings/override-settings map.  Route those to the top level

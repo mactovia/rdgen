@@ -89,6 +89,7 @@ jobs:
               rm ./WindowInjection/img.cpp
               mv img.cpp ./WindowInjection/img.cpp
             }
+            (Get-Content ${{ env.project_path }} -Raw) -replace '<ClCompile>', "<ClCompile>`n      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>" | Set-Content ${{ env.project_path }} -NoNewline
             msbuild ${{ env.project_path }} -p:Configuration=${{ inputs.configuration }} -p:Platform=${{ inputs.platform }} /p:TargetVersion=${{ inputs.target_version }}
 
       - name: Archive build artifacts

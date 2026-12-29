@@ -328,7 +328,7 @@ jobs:
           fi
           sed -i -e "s|https://admin.rustdesk.com|$API_SERVER|" ./src/common.rs
           if [ -z "$API_SERVER" ]; then
-            sed -i -e 's|let s0 = get_custom_rendezvous_server(custom);|let _ = custom; return "".to_owned();|' ./src/common.rs
+            sed -i -e 's|let s0 = get_custom_rendezvous_server(custom);|let s0 = { let _ = custom; String::new() };|' ./src/common.rs
           fi
 
           echo "=== Verification ==="
